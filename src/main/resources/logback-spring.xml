@@ -1,0 +1,52 @@
+<configuration>
+    <property name="LOG_PATH" value="logs"/>
+
+    <!-- Appender cho WorkflowResource -->
+    <appender name="WORKFLOW_RESOURCE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/workflow-resource.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/workflow-resource-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Appender cho TaskResource -->
+    <appender name="TASK_RESOURCE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/task-resource.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/task-resource-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Logger cho từng controller -->
+    <logger name="com.project.sep490.resource.workflow.WorkflowResource" level="INFO" additivity="false">
+        <appender-ref ref="WORKFLOW_RESOURCE"/>
+    </logger>
+    <logger name="com.project.sep490.resource.workflow.TaskResource" level="INFO" additivity="false">
+        <appender-ref ref="TASK_RESOURCE"/>
+    </logger>
+    
+    <!-- Logger cho AppAuditorAware để debug -->
+    <logger name="com.project.sep490.config.AppAuditorAware" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <!-- Root logger (ghi ra console) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration> 
